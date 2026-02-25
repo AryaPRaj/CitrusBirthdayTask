@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-900 text-slate-100 antialiased;
+  }
+}
+
+@layer utilities {
+  .animate-lip-sync {
+    animation: lip-sync 0.2s infinite alternate;
+  }
+
+  .animate-head-bob {
+    animation: head-bob 0.5s infinite alternate;
+  }
+
+  .animate-paw-wave {
+    animation: paw-wave 1.5s infinite alternate;
+  }
+
+  .animate-tail-swish {
+    animation: tail-swish 3s infinite ease-in-out;
+  }
+
+  .animate-breathe {
+    animation: breathe 3s infinite ease-in-out;
+  }
+}
+
+@keyframes lip-sync {
+  0% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(2.5) translateY(2px);
+  }
+}
+
+@keyframes head-bob {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+@keyframes paw-wave {
+  0% {
+    transform: translateY(-30px) rotate(-15deg);
+  }
+
+  100% {
+    transform: translateY(-30px) rotate(15deg);
+  }
+}
+
+@keyframes tail-swish {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.02) translateY(-2px);
+  }
+}
+
+/* Complex 5-Stage Story Keyframes with Realistic Physics */
+
+@keyframes chair-push-back {
+  0% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(5px);
+  }
+
+  /* Anticipation (load weight) */
+  100% {
+    transform: translateX(-45px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes cat-stand-up {
+  0% {
+    transform: translateY(0) scale(1.0);
+  }
+
+  15% {
+    transform: translateY(10px) scale(1.02, 0.95);
+  }
+
+  /* Anticipation (squash down before jump) */
+  60% {
+    transform: translateY(-90px) scale(0.98, 1.15);
+  }
+
+  /* Stretch up past target */
+  85% {
+    transform: translateY(-75px) scale(1.05, 0.98);
+  }
+
+  /* Settle down (squash) */
+  100% {
+    transform: translateY(-80px) scale(1.1);
+  }
+
+  /* Final standing pose */
+}
+
+@keyframes cat-walk-forward {
+  0% {
+    transform: translateY(-80px) translateX(0) scale(1.1);
+  }
+
+  25% {
+    transform: translateY(-88px) translateX(8px) scale(1.1);
+  }
+
+  /* Step up/forward */
+  50% {
+    transform: translateY(-80px) translateX(15px) scale(1.1);
+  }
+
+  /* Step down/forward */
+  75% {
+    transform: translateY(-88px) translateX(23px) scale(1.1);
+  }
+
+  /* Step up/forward */
+  100% {
+    transform: translateY(-80px) translateX(30px) scale(1.2);
+  }
+
+  /* Final settle */
+}
+
+@keyframes leg-walk-left {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(25deg) translateY(-15px);
+  }
+
+  /* Lift and swing forward */
+  50% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  /* Plant foot */
+  75% {
+    transform: rotate(-15deg) translateY(-5px);
+  }
+
+  /* Push back */
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes leg-walk-right {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(-15deg) translateY(-5px);
+  }
+
+  /* Push back */
+  50% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  /* Neutral/lift */
+  75% {
+    transform: rotate(25deg) translateY(-15px);
+  }
+
+  /* Lift and swing forward */
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes arm-swing-left {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes arm-swing-right {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-15deg);
+  }
+}
+
+@keyframes laptop-glow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.8));
+  }
+}
+
+.animate-chair-push {
+  /* Using a spring-like cubic bezier for a dynamic push */
+  animation: chair-push-back 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-cat-stand {
+  animation: cat-stand-up 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-cat-walk {
+  /* Walk starts smoothly after standing */
+  animation: cat-walk-forward 1.2s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+  animation-delay: 0.6s;
+}
+
+.animate-leg-left {
+  animation: leg-walk-left 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-leg-right {
+  animation: leg-walk-right 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-arm-left {
+  animation: arm-swing-left 0.8s ease-in-out infinite;
+}
+
+.animate-arm-right {
+  animation: arm-swing-right 0.8s ease-in-out infinite;
+}
+
+.animate-laptop-glow {
+  animation: laptop-glow 3s ease-in-out infinite;
+}
